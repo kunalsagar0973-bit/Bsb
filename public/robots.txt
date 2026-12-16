@@ -1,0 +1,27 @@
+# VARKYRO — robots.txt
+# Official website: https://varkyro.com
+
+User-agent: *
+Allow: /
+Allow: /v1/openapi.json
+Allow: /llms.txt
+Allow: /sitemap.xml
+
+# Private application console, admin panel, and authentication flows
+Disallow: /dashboard
+Disallow: /dashboard/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /login
+Disallow: /signup
+Disallow: /auth/
+
+# Customer unsubscribe links and private/operational endpoints
+Disallow: /unsubscribe/
+Disallow: /api/
+Disallow: /v1/
+Disallow: /healthz
+Disallow: /readyz
+Disallow: /assets/aistudio/
+
+Sitemap: https://varkyro.com/sitemap.xml

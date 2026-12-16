@@ -1,0 +1,6 @@
+{
+  "name": "VARKYRO",
+  "description": "Email infrastructure platform for developers and businesses — transactional Email API, SMTP relay, DNS verification, inbound routing, campaigns, automations, webhooks, and delivery analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

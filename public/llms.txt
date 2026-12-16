@@ -1,0 +1,63 @@
+# VARKYRO
+
+> Developer-first email infrastructure platform for transactional email, SMTP relay, real DNS verification (SPF, DKIM, DMARC, MX, CNAME), durable PostgreSQL-backed queues, signed webhooks, inbound routing, broadcasts, automations, and truthful delivery analytics.
+
+- **Official Website:** https://varkyro.com
+- **Version:** 1.4.0
+- **License:** MIT (original source code; third-party notices preserved in `THIRD_PARTY_NOTICES.md`)
+- **OpenAPI 3.1 Specification:** https://varkyro.com/v1/openapi.json
+- **Sitemap:** https://varkyro.com/sitemap.xml
+- **Crawler Rules:** https://varkyro.com/robots.txt
+
+## Brand Identity
+
+- **Product Name:** `VARKYRO` (exact spelling and capitalization)
+- **Brand Mark:** A single diagonal white slash `/` (never a full V glyph)
+- **Truthfulness Principle:** `202 Accepted` indicates API acceptance and queue persistence — never recipient inbox delivery. Delivery states (`accepted_by_api`, `queued`, `processing`, `deferred`, `provider_accepted`, `delivered`, `bounced`, `complained`, `failed`, `cancelled`) are tracked distinctly. Unconfigured external providers remain labeled `Awaiting Credentials` / `Awaiting Configuration` rather than active.
+
+## Public Website Pages
+
+- [Home](https://varkyro.com/): Platform overview, 3D global network globe, live PostgreSQL-backed traffic dashboard, sequential 6-language simulated code demonstration (`Node.js`, `Python`, `PHP`, `Go`, `Java`, `Ruby`), 50-integration showcase, core & additional services, security/DNS summary, and pricing preview.
+- [Products & Services](https://varkyro.com/products): 9 core services and 15 additional modules (24 total), each with a dedicated detail page at `/products/<slug>`.
+- [Integrations](https://varkyro.com/integrations): 50-entry compatibility directory with honest readiness labels (`Verified Compatibility`, `REST / Webhook Compatible`, `Awaiting Credentials`, `Planned`, `Unavailable`), each with a detail page at `/integrations/<slug>`.
+- [Developers & SDKs](https://varkyro.com/developers): REST API, SMTP relay guidance, and honest SDK status.
+- [Documentation](https://varkyro.com/docs): Quickstart, authentication, DNS verification, webhook HMAC signatures, and error codes.
+- [Pricing](https://varkyro.com/pricing): Proposed monthly plans (Free through Enterprise), overages, add-ons, and 7-currency localization.
+- [Security](https://varkyro.com/security): Authentication, RBAC, tenant isolation, encryption, and anti-abuse controls.
+- [System Status](https://varkyro.com/status): Live component health and incident history (separating VARKYRO core health from external provider/gateway configuration).
+- [About](https://varkyro.com/about) | [Contact](https://varkyro.com/contact)
+- [Terms of Service](https://varkyro.com/legal/terms) | [Privacy Policy](https://varkyro.com/legal/privacy) | [Acceptable Use Policy](https://varkyro.com/legal/aup)
+
+## Repository Documentation (For Developers & AI Assistants)
+
+- `README.md` — Project overview, animated portal overview preview, quickstart, configuration, API example, and deployment summary.
+- `docs/ARCHITECTURE.md` — System architecture, request-to-delivery flow, single-writable-owner 14-category registry, Supabase PostgreSQL + optional Firebase Firestore dual-store design, and worker lifecycle.
+- `docs/API.md` — Complete HTTP endpoint reference across public routes, versioned `/v1/*` REST API, `/api/*` console routes, and `/api/admin/*` operations routes (141 router routes plus `/healthz` and `/readyz`).
+- `docs/DATABASE_SCHEMA.md` — All 37 PostgreSQL tables, ownership domains, key relationships, RLS migration, and optional Firestore mirror collections.
+- `docs/MODULES.md` — Folder-by-folder and file-by-file module guide covering frontend, backend, database, scripts, and tests.
+- `docs/FEATURES.md` — Complete feature inventory across 24 services, 50 integrations, 16 customer console tabs, and 12 admin tabs.
+- `docs/DEVELOPER_SETUP.md` — Local setup, npm scripts, environment variables, auth callbacks, and troubleshooting.
+- `DEPLOYMENT.md` — Production deployment guide for Railway and Render, custom domain/HTTPS setup, PostgreSQL setup/migration, standalone worker deployment, and backup drills.
+- `SECURITY.md` — Security architecture, cryptographic primitives, and vulnerability reporting.
+- `LICENSE` & `THIRD_PARTY_NOTICES.md` — MIT license and third-party open-source attribution.
+- `IMPLEMENTATION_STATUS.md`, `PRODUCTION_READINESS_REPORT.md`, `FINAL_AUDIT_REPORT.md`, `CHANGELOG.md` — Current verified implementation and audit history.
+
+## Public API Surface Summary (`/v1/*`)
+
+Authenticated via `Authorization: Bearer vrk_test_...` or `vrk_live_...` (or `X-Api-Key`), scoped per workspace, SHA-256 hashed at rest:
+
+- `POST /v1/emails` — Queue a single email (supports `Idempotency-Key`, templates, scheduling).
+- `POST /v1/emails/batch` — Submit up to 50 emails with per-item outcomes.
+- `GET /v1/emails` / `GET /v1/emails/:id` / `POST /v1/emails/:id/cancel` — List, inspect timeline, or cancel queued/retry-scheduled messages.
+- `POST /v1/domains` / `GET /v1/domains/:id/dns` / `POST /v1/domains/:id/verify` — Register domains and execute real public DNS lookups (Node DNS + Cloudflare DoH).
+- `POST /v1/api-keys` / `POST /v1/webhooks` — Manage scoped API keys and HMAC-signed webhooks.
+- `POST /v1/otp/send` / `POST /v1/otp/verify` — Transactional hashed OTP lifecycle with attempt limits.
+- `POST /v1/verify-email` — Non-invasive syntax, disposable-domain, and MX risk check.
+- `GET /v1/usage` / `GET /v1/events` — Current billing-period usage ledger and delivery event history.
+- `POST /v1/inbound/receive` — HMAC-signed inbound parsed email webhook.
+- `POST /v1/webhooks/provider/resend` — Svix-signed Resend delivery event webhook.
+- `POST /v1/webhooks/payment/razorpay` — HMAC-signed Razorpay payment webhook.
+
+## Private / Non-Indexable Routes
+
+Do not crawl or index authenticated or operational endpoints: `/dashboard`, `/admin`, `/login`, `/signup`, `/auth/*`, `/unsubscribe/*`, `/api/*`, `/v1/*` (except `/v1/openapi.json`), `/healthz`, `/readyz`. No customer data is publicly exposed.
